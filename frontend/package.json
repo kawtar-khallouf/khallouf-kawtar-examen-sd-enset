@@ -1,0 +1,6 @@
+{
+  "name": "banking-agentic-frontend", "version":"1.0.0", "private":true, "type":"module",
+  "scripts":{"dev":"vite --host 0.0.0.0 --port 5173", "build":"vite build", "preview":"vite preview --host"},
+  "dependencies":{"react":"^19.2.0","react-dom":"^19.2.0"},
+  "devDependencies":{"vite":"^7.1.0"}
+}
