@@ -1,0 +1,9 @@
+package ma.enset.bank.transfer.command;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+
+public class TransferCommandApplication {
+  public static void main(String[] args) { SpringApplication.run(TransferCommandApplication.class, args); }
+}
