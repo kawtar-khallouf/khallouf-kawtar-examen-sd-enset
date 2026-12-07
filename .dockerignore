@@ -1,0 +1,7 @@
+**/target/*
+!**/target/*-1.0.0.jar
+**/node_modules
+**/data
+.git
+**/.idea
+frontend/dist

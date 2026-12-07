@@ -1,0 +1,2 @@
+$services=@{8761='Eureka';8888='Config';8090='Gateway';8081='Beneficiary command';8082='Beneficiary query';8083='Transfer command';8084='Transfer query';8087='MCP Tools';8088='Chatbot'}
+foreach($port in $services.Keys|Sort-Object){$ok=Test-NetConnection 127.0.0.1 -Port $port -InformationLevel Quiet -WarningAction SilentlyContinue;Write-Host ("{0,-24} port {1,5}: {2}" -f $services[$port],$port,$ok)}

@@ -1,0 +1,12 @@
+**/target/
+**/node_modules/
+**/.idea/
+**/.vscode/
+**/data/
+frontend/dist/
+.env
+.DS_Store
+*.log
+.mvn-cache/
+.venv/
+rapport/captures/.gitkeep
