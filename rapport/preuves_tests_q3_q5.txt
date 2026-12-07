@@ -1,0 +1,85 @@
+﻿**********************
+Début de la transcription Windows PowerShell
+Heure de début : 20261207091455
+Nom d'utilisateur : DESKTOP-L84TE38\pc
+Utilisateur runAs :  DESKTOP-L84TE38\pc
+Nom de la configuration : 
+Ordinateur : DESKTOP-L84TE38 (Microsoft Windows NT 10.0.19045.0)
+Application hôte : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\scripts\run-tests.ps1
+ID de processus : 13084
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcription démarrée, le fichier de sortie est C:\Users\pc\Desktop\youssfiS5\Examen_SD_Agentique_Q1_Q8_COMPLET (1)\Examen_SD_Agentique_Q1_Q8\rapport\preuves_tests_q3_q5.txt
+Q3: creer beneficiaire
+
+
+message : BÃ©nÃ©ficiaire crÃ©Ã©
+id      : b40f96e9-8c7a-47d9-b5eb-cf4ec3321b96
+
+
+
+Q3: invalid RIB
+PS>Erreur de terminaison (Invoke-RestMethod) : « Le serveur distant a retourné une erreur : (500) Erreur interne du serveur. »
+>> Erreur de terminaison (Invoke-RestMethod) : « Le serveur distant a retourné une erreur : (500) Erreur interne du serveur. »
+>> Erreur de terminaison (Invoke-RestMethod) : « Le serveur distant a retourné une erreur : (500) Erreur interne du serveur. »
+OK: RIB invalide refuse -> Le serveur distant a retourné une erreur : (500) Erreur interne du serveur.
+{
+    "value":  [
+                  {
+                      "id":  "b40f96e9-8c7a-47d9-b5eb-cf4ec3321b96",
+                      "nom":  "Benali",
+                      "prenom":  "Salma",
+                      "rib":  "007810000000000000000109",
+                      "type":  "PHYSIQUE"
+                  }
+              ],
+    "Count":  1
+}
+Q4: invalid amount
+PS>Erreur de terminaison (Invoke-RestMethod) : « Le serveur distant a retourné une erreur : (500) Erreur interne du serveur. »
+>> Erreur de terminaison (Invoke-RestMethod) : « Le serveur distant a retourné une erreur : (500) Erreur interne du serveur. »
+>> Erreur de terminaison (Invoke-RestMethod) : « Le serveur distant a retourné une erreur : (500) Erreur interne du serveur. »
+OK: montant 100 refuse -> Le serveur distant a retourné une erreur : (500) Erreur interne du serveur.
+Q4: insufficient balance
+PS>Erreur de terminaison (Invoke-RestMethod) : « Le serveur distant a retourné une erreur : (500) Erreur interne du serveur. »
+>> Erreur de terminaison (Invoke-RestMethod) : « Le serveur distant a retourné une erreur : (500) Erreur interne du serveur. »
+>> Erreur de terminaison (Invoke-RestMethod) : « Le serveur distant a retourné une erreur : (500) Erreur interne du serveur. »
+OK: solde insuffisant refuse -> Le serveur distant a retourné une erreur : (500) Erreur interne du serveur.
+Q4: creation
+
+
+status : PENDING
+id     : eba126e6-ec17-4543-919e-552731178297
+
+
+
+{
+    "value":  [
+                  {
+                      "amount":  750.00,
+                      "beneficiaryId":  "b40f96e9-8c7a-47d9-b5eb-cf4ec3321b96",
+                      "createdAt":  "2026-12-07T08:15:03.330580300Z",
+                      "description":  "Virement POC",
+                      "id":  "eba126e6-ec17-4543-919e-552731178297",
+                      "lastChangedAt":  null,
+                      "sourceRib":  "007810000000000000000206",
+                      "status":  "PENDING",
+                      "type":  "INSTANTANE"
+                  }
+              ],
+    "Count":  1
+}
+Q4: status update
+PS>Erreur de terminaison (Invoke-RestMethod) : « Le serveur distant a retourné une erreur : (500) Erreur interne du serveur. »
+>> Erreur de terminaison (Invoke-RestMethod) : « Le serveur distant a retourné une erreur : (500) Erreur interne du serveur. »
+**********************
+Fin de la transcription Windows PowerShell
+Heure de fin : 20261207091507
+**********************
