@@ -1,0 +1,72 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FFFFFF
+left to right direction
+package "Bénéficiaires" {
+  class BeneficiaryAggregate <<Aggregate>> { -id:String
+ -nom:String
+ -prenom:String
+ -rib:String
+ -type:PersonType
+ +create() }
+  class BeneficiaryCreatedEvent <<Event>> { +id:String
+ +nom:String
+ +prenom:String
+ +rib:String
+ +type:PersonType }
+  class BeneficiaryEntity <<JPA>> { +id:String
+ +nom:String
+ +prenom:String
+ +rib:String
+ +type:PersonType }
+  enum PersonType { PHYSIQUE
+ MORALE }
+  BeneficiaryAggregate ..> BeneficiaryCreatedEvent : apply
+  BeneficiaryCreatedEvent ..> BeneficiaryEntity : @EventHandler
+  BeneficiaryEntity --> PersonType
+}
+package "Virements" {
+  class TransferAggregate <<Aggregate>> { -id:String
+ -status:TransferStatus
+ +create()
+ +changeStatus() }
+  class TransferCreatedEvent <<Event>> { +id:String
+ +beneficiaryId:String
+ +sourceRib:String
+ +amount:BigDecimal
+ +type:TransferType
+ +status:TransferStatus }
+  class TransferStatusChangedEvent <<Event>> { +id:String
+ +status:TransferStatus }
+  class TransferEntity <<JPA>> { +id:String
+ +beneficiaryId:String
+ +sourceRib:String
+ +amount:BigDecimal
+ +type:TransferType
+ +status:TransferStatus }
+  enum TransferType { NORMAL
+ INSTANTANE }
+  enum TransferStatus { PENDING
+ EXECUTED
+ REJECTED
+ CANCELED }
+  TransferAggregate ..> TransferCreatedEvent : apply
+  TransferAggregate ..> TransferStatusChangedEvent : apply
+  TransferCreatedEvent ..> TransferEntity : project
+  TransferStatusChangedEvent ..> TransferEntity : update
+  TransferEntity --> TransferStatus
+  TransferEntity --> TransferType
+}
+TransferEntity "*" --> "1" BeneficiaryEntity : beneficiaryId (ref. logique)
+package "Agentique" {
+ class ChatController <<MCP Client>>
+ class BankingTools <<MCP Server>> { +listBeneficiaries()
+ +listTransfers()
+ +beneficiaryDetails()
+ +transferDetails() }
+ ChatController ..> BankingTools : MCP tools/call
+ BankingTools ..> BeneficiaryEntity : GET read model
+ BankingTools ..> TransferEntity : GET read model
+}
+@enduml

@@ -1,0 +1,29 @@
+digraph G {
+  graph [rankdir=LR,bgcolor="#ffffff",fontname="DejaVu Sans",nodesep=.48,ranksep=.9,pad=.45,splines=polyline,label="ARCHITECTURE TECHNIQUE  |  EXAMEN SD AGENTIQUE",labelloc=t,fontsize=26,fontcolor="#173559"];
+  node [fontname="DejaVu Sans",shape=box,style="rounded,filled",fontsize=12,margin=".22,.12",color="#b7cce2",penwidth=1.2];
+  edge [color="#6180a8",arrowsize=.72,penwidth=1.35,fontname="DejaVu Sans",fontsize=9];
+  user [label="CLIENT / MOBILE",fillcolor="#edf4fc",shape=ellipse];
+  react [label="REACT FRONTEND\n:5173",fillcolor="#dbeafa"];
+  gateway [label="SPRING CLOUD GATEWAY\nWebFlux :8090",fillcolor="#b5d5f8",penwidth=2,color="#5689bd"];
+  eureka [label="EUREKA\nDiscovery :8761",fillcolor="#d9f4df",color="#6ab188"];
+  config [label="CONFIG SERVER\nNative :8888",fillcolor="#d9f4df",color="#6ab188"];
+  subgraph cluster_domain {label="DOMAIN & CQRS";fontname="DejaVu Sans";fontsize=16;color="#bad4ef";style=rounded;bgcolor="#f6faff";
+    ben_cmd [label="BENEFICIARY COMMAND\n:8081",fillcolor="#ffdfbd"];
+    ben_q [label="BENEFICIARY QUERY\n:8082",fillcolor="#dceeff"];
+    tr_cmd [label="TRANSFER COMMAND\n:8083",fillcolor="#ffdfbd"];
+    tr_q [label="TRANSFER QUERY\n:8084",fillcolor="#dceeff"];
+    axon [label="AXON SERVER\nEvent Store :8124 / :8024",fillcolor="#f4c9d4",color="#c98799"];
+    h2b [label="H2 READ MODEL\nBeneficiaries",shape=cylinder,fillcolor="#ede6ff"];
+    h2t [label="H2 READ MODEL\nTransfers",shape=cylinder,fillcolor="#ede6ff"];
+  }
+  subgraph cluster_ai {label="AGENT & MCP";fontname="DejaVu Sans";fontsize=16;color="#d6cbef";style=rounded;bgcolor="#fbf9ff";
+    chatbot [label="CHAT BOT SERVICE\n:8088",fillcolor="#e9dcff"];
+    mcp [label="SPRING AI MCP SERVER\nTools :8087",fillcolor="#e9dcff"];
+    ollama [label="OLLAMA\noptionnel",fillcolor="#f1eef8"];
+  }
+  user->react;react->gateway;gateway->ben_cmd;gateway->ben_q;gateway->tr_cmd;gateway->tr_q;gateway->chatbot;
+  gateway->eureka [style=dashed,arrowhead=none];gateway->config [style=dashed,arrowhead=none];
+  ben_cmd->axon [label="Commands / events"];tr_cmd->axon [label="Commands / events"];
+  axon->ben_q [label="@EventHandler"];axon->tr_q [label="@EventHandler"];
+  ben_q->h2b;tr_q->h2t;chatbot->mcp [label="MCP tools/call"];mcp->ben_q [label="GET",style=dotted];mcp->tr_q [label="GET",style=dotted];chatbot->ollama [style=dashed,label="option"];
+}

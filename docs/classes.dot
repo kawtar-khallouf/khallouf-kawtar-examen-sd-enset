@@ -1,0 +1,14 @@
+digraph classes {graph[rankdir=LR,bgcolor=white,labelloc=t,label="DIAGRAMME DE CLASSES  |  BANQUE CQRS",fontsize=24,fontname="DejaVu Sans",pad=.25];node[shape=record,fontname="DejaVu Sans",fontsize=11,style=filled,color="#9cbbdd",fillcolor="#f7fbff"];edge[fontname="DejaVu Sans",color="#5d7fa9",fontsize=10];
+ beneficiary[label="{BeneficiaryEntity|id : String\lnom : String\lprenom : String\lrib : String\ltype : PersonType\l}"];
+ type[label="{PersonType|PHYSIQUE\lMORALE\l}",fillcolor="#e1f4e9"];
+ benAgg[label="{BeneficiaryAggregate|id : String\lnom : String\lprenom : String\lrib : String\l|createBeneficiary()\l}",fillcolor="#ffead2"];
+ benEvent[label="{BeneficiaryCreatedEvent|id : String\lnom : String\lprenom : String\lrib : String\l}",fillcolor="#fce5e6"];
+ transAgg[label="{TransferAggregate|id : String\lstatus : TransferStatus\l|createTransfer()\lchangeStatus()\l}",fillcolor="#ffead2"];
+ transEvent[label="{TransferCreatedEvent|id : String\lbeneficiaryId : String\lsourceRib : String\lamount : BigDecimal\ltype : TransferType\l}",fillcolor="#fce5e6"];
+ changed[label="{TransferStatusChangedEvent|id : String\lstatus : TransferStatus\l}",fillcolor="#fce5e6"];
+ trans[label="{TransferEntity|id : String\lbeneficiaryId : String\lsourceRib : String\lamount : BigDecimal\ldescription : String\lcreatedAt : String\ltype : TransferType\lstatus : TransferStatus\l}"];
+ st[label="{TransferStatus|PENDING\lEXECUTED\lREJECTED\lCANCELED\l}",fillcolor="#e1f4e9"];
+ chat[label="{ChatController|chat(message)\l}",fillcolor="#e8deff"];
+ mcp[label="{BankingTools / MCP|list_beneficiaries()\llist_transfers()\lbeneficiary_details()\ltransfer_details()\l}",fillcolor="#e8deff"];
+ benAgg->benEvent[label="emits",style=dashed];benEvent->beneficiary[label="projects",style=dashed];beneficiary->type;transAgg->transEvent[label="emits",style=dashed];transAgg->changed[label="emits",style=dashed];transEvent->trans[label="projects",style=dashed];changed->trans[label="updates",style=dashed];trans->st;trans->beneficiary[label="beneficiaryId",style=dotted];chat->mcp[label="MCP JSON-RPC",style=dashed];mcp->beneficiary[style=dotted];mcp->trans[style=dotted];
+}

@@ -1,0 +1,46 @@
+@startuml
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam backgroundColor #FCFEFF
+skinparam defaultFontName Arial
+skinparam packageStyle rectangle
+left to right direction
+actor "Client Web" as U
+rectangle "React SPA (5173)" as REACT #DCEBFF
+rectangle "Spring Cloud Gateway WebFlux (8090)" as GW #B8D4F4
+rectangle "Eureka Discovery (8761)" as DISC #D2F1D9
+rectangle "Config Server (8888)" as CONF #D2F1D9
+package "CQRS / Event Sourcing" {
+rectangle "Beneficiary Command (8081)" as BC #FFD9AE
+rectangle "Beneficiary Query (8082)" as BQ #C5E3FF
+rectangle "Transfer Command (8083)" as TC #FFD9AE
+rectangle "Transfer Query (8084)" as TQ #C5E3FF
+rectangle "Axon Server : Event Store (8124)" as AXON #FBD2D7
+rectangle "H2 Beneficiaries" as HB #E9E7FF
+rectangle "H2 Transfers" as HT #E9E7FF
+}
+package "Assistant agentique / MCP" {
+rectangle "chat-bot-service (8088)" as CHAT #E7D6FF
+rectangle "mcp-tools-service (8087)" as MCP #E7D6FF
+rectangle "Ollama LLM optionnel" as LLM #EEEEEE
+}
+U --> REACT
+REACT --> GW
+GW --> BC
+GW --> BQ
+GW --> TC
+GW --> TQ
+GW --> CHAT
+BC --> AXON : commandes / events
+TC --> AXON : commandes / events
+AXON --> BQ : events
+AXON --> TQ : events
+BQ --> HB
+TQ --> HT
+CHAT --> MCP : MCP JSON-RPC
+MCP --> BQ : read-only
+MCP --> TQ : read-only
+CHAT ..> LLM : optionnel
+GW ..> DISC
+GW ..> CONF
+@enduml
